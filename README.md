@@ -3,6 +3,8 @@
 เกมสนุกเกอร์ 3D ในเบราว์เซอร์ มีมุมมองด้านบนและมุมหลังลูก
 ควบคุมแบบเกม 2D คลาสสิก: ครอสแฮร์เล็ง คลิกแทง ลากคิวตั้งแรง คลิกลูกขาวตั้งสปิน
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/nuttawoot-bao/snooker-online)
+
 ## รันบนเครื่องนี้
 
 ```bash
