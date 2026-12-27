@@ -25,7 +25,9 @@ npm start
 4. Start Command: `npm start`
 5. ตั้ง Environment `HOST=0.0.0.0`
 
-Render จะใส่ `PORT` ให้เอง เปิดลิงก์ `https://<ชื่อบริการ>.onrender.com`
+Render จะใส่ `PORT` ให้เอง เปิดลิงก์ `https://snooker-bao.onrender.com`
+
+ชื่อ `snooker-online.onrender.com` มีเกมอื่นใช้อยู่แล้ว จึงใช้ชื่อบริการ `snooker-bao`
 
 แผนฟรีหลับหลังไม่มีคนเล่นประมาณ 15 นาที ครั้งแรกหลังหลับอาจรอราว 1 นาที ห้องเล่นเก็บในหน่วยความจำ ถ้าเซิร์ฟเวอร์รีสตาร์ท ห้องจะหาย
 
