@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>สนุกเกอร์</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div>
+          <p class="eyebrow">เล่นในเบราว์เซอร์</p>
+          <h1>สนุกเกอร์</h1>
+        </div>
+        <div class="top-actions">
+          <button id="btnMute" type="button" aria-pressed="false">เสียง: เปิด</button>
+          <p id="status" class="status">ยังไม่ได้เข้าห้อง</p>
+        </div>
+      </header>
+
+      <section id="lobby" class="lobby">
+        <label>
+          ชื่อผู้เล่น
+          <input id="nameInput" maxlength="16" value="ผู้เล่น 1" />
+        </label>
+        <label>
+          ระดับคอมพิวเตอร์
+          <select id="aiLevel">
+            <option value="rookie">มือใหม่</option>
+            <option value="easy">ง่าย</option>
+            <option value="normal" selected>กลาง</option>
+            <option value="hard">ยาก</option>
+            <option value="pro">มืออาชีพ</option>
+          </select>
+        </label>
+        <div class="actions">
+          <button id="btnAi" type="button">เล่นกับคอมพิวเตอร์</button>
+          <button id="btnPractice" type="button">ฝึกซ้อม</button>
+          <button id="btnLocal" type="button">สองคนในเครื่องเดียว</button>
+          <button id="btnCreate" type="button">สร้างห้องออนไลน์</button>
+        </div>
+        <form id="joinForm" class="join">
+          <input id="codeInput" maxlength="4" placeholder="รหัสห้อง" />
+          <button type="submit">เข้าห้อง</button>
+        </form>
+        <p class="hint">เล็งด้วยครอสแฮร์บนโต๊ะ กดเมาส์ค้างเพื่อสะสมแรง ปล่อยเพื่อแทง คลิกลูกขาวมุมขวาเพื่อตั้งสปิน</p>
+        <section id="saved" class="saved hidden">
+          <div class="saved-head">
+            <h2>คะแนนที่บันทึก</h2>
+            <button id="clearScores" type="button" class="quiet">ลบทั้งหมด</button>
+          </div>
+          <div class="saved-scroll">
+            <table>
+              <thead><tr><th>วันที่</th><th>โหมด</th><th>คะแนน</th><th>ผู้ชนะ</th><th>เบรกสูงสุด</th></tr></thead>
+              <tbody id="savedRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="game" class="game hidden">
+        <aside class="scoreboard">
+          <div class="player" id="p0"><div class="name" id="name0"></div><div class="score" id="score0">0</div></div>
+          <div class="meta">
+            <div>ห้อง <strong id="roomCode">-</strong></div>
+            <div class="ball-on">ต้องแทง <strong id="ballOn">แดง</strong><span id="ballOnBalls" class="ball-icons"></span></div>
+            <div>เบรก <strong id="breakScore">0</strong></div>
+            <div>แดงเหลือ <strong id="redsLeft">15</strong></div>
+          </div>
+          <div class="player" id="p1"><div class="name" id="name1"></div><div class="score" id="score1">0</div></div>
+        </aside>
+
+        <div class="table-wrap">
+          <canvas id="table" width="1200" height="680"></canvas>
+          <canvas id="overlay" aria-hidden="true"></canvas>
+          <div id="charge" class="charge hidden" aria-hidden="true">
+            <div id="chargeFill" class="charge-fill"></div>
+          </div>
+        </div>
+
+        <div class="classic-bar">
+          <div class="power-wrap">
+            <div class="power-labels">
+              <span>แรง</span>
+              <span id="powerReadout">กลาง</span>
+              <span>เบา</span>
+            </div>
+            <div id="powerTrack" class="power-track" role="slider" aria-label="แรงแทง" tabindex="0">
+              <div id="powerCue" class="power-cue"></div>
+            </div>
+            <p class="hint tight">กดเมาส์บนโต๊ะค้าง ยิ่งนานยิ่งแรง ปล่อยเพื่อแทง</p>
+          </div>
+          <div class="spin-wrap">
+            <canvas id="spinBall" width="128" height="128" aria-label="จุดแทงลูกขาว"></canvas>
+            <p class="hint tight">คลิกลูกขาวเพื่อตั้งตาม ถอย หรือไซด์</p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="btnUndo" type="button">ย้อนช็อต</button>
+          <button id="btnReplay" type="button">รีเพลย์ช้า</button>
+          <button id="btnTrails" type="button" aria-pressed="false">เส้นทางลูก: ปิด</button>
+          <button id="btnColour" type="button" aria-pressed="false">ป้ายสีลูก: ปิด</button>
+          <button id="btnPlace" type="button" class="hidden">จัดตำแหน่งลูก</button>
+          <button id="btnGuide" type="button" class="hidden" aria-pressed="true">เส้นไกด์: เปิด</button>
+          <button id="btnView" type="button">มุมมองด้านหลังลูก</button>
+          <button id="btnRematch" type="button">เฟรมใหม่</button>
+          <button id="btnLobby" type="button">กลับหน้าแรก</button>
+        </div>
+        <p id="help" class="hint">เลื่อนครอสแฮร์ไปทางที่ต้องการ · กดเมาส์ค้างเพื่อสะสมแรง ปล่อยเพื่อแทง · กด Space ค้างก็ได้ · ลูกศรซ้ายขวาปรับมุมละเอียด · กด Esc ยกเลิก</p>
+        <p id="message" class="message"></p>
+      </section>
+      <p class="credit">เสียงลูกลงหลุม: "Pool Table Ball Return" จาก Google Sound Library (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</p>
+    </div>
+    <dialog id="result" class="result" aria-labelledby="resultTitle">
+      <div id="confetti" class="confetti" aria-hidden="true"></div>
+      <h2 id="resultTitle"></h2>
+      <p id="resultWho" class="result-who"></p>
+      <div class="result-scores">
+        <div id="resultSide0" class="side">
+          <span id="resultName0"></span>
+          <strong id="resultScore0"></strong>
+          <small id="resultBreak0"></small>
+        </div>
+        <span class="dash">-</span>
+        <div id="resultSide1" class="side">
+          <span id="resultName1"></span>
+          <strong id="resultScore1"></strong>
+          <small id="resultBreak1"></small>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button id="resultAgain" type="button">เริ่มใหม่</button>
+        <button id="resultSave" type="button" class="gold">บันทึกคะแนน</button>
+        <button id="resultLobby" type="button" class="quiet">กลับหน้าแรก</button>
+      </div>
+      <p id="resultNote" class="hint" aria-live="polite"></p>
+    </dialog>
+    <script type="module" src="/client.js"></script>
+  </body>
+</html>

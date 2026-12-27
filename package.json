@@ -1,0 +1,19 @@
+{
+  "name": "snooker-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "เกมสนุกเกอร์ออนไลน์ เล่นในเบราว์เซอร์",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "three": "0.169.0",
+    "ws": "^8.18.0"
+  }
+}
